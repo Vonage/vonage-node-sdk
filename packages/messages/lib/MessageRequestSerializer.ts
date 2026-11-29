@@ -1,4 +1,10 @@
-import { SendMessageParams, AnyChannel, MessageWithFailover, RCSCustomParams } from './types/index.js';
+import {
+  SendMessageParams,
+  AnyChannel,
+  MessageWithFailover,
+  RCSCustomParams,
+  WhatsAppCustomParams,
+} from './types/index.js';
 import { Client } from '@vonage/server-client';
 import { Channels } from './enums/Channels.js';
 
@@ -16,12 +22,13 @@ export const messageRequestSerializer = (params: SendMessageParams | AnyChannel 
   const data = Client.transformers.snakeCaseObjectKeys(params, true) as AnyChannel;
   const channel = (params as AnyChannel)?.channel;
 
+  // Custom payloads (WhatsApp and RCS) are sent to the provider as they are,
+  // so their keys must not be converted to snake case
+  if ('custom' in data) {
+    data.custom = (params as RCSCustomParams | WhatsAppCustomParams).custom;
+  }
+
   switch (channel) {
-    case Channels.RCS:
-      if ('custom' in data) {
-        data.custom = (params as RCSCustomParams).custom;
-      }
-      break;
     case Channels.EMAIL:
       if ('email' in data && Array.isArray(data.email.cc) && data.email.cc.length < 1) {
         data.email.cc = undefined;

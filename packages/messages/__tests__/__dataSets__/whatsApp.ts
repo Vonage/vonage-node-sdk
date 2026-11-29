@@ -596,6 +596,80 @@ export default [
     } as MessageSuccess,
   },
   {
+    label: 'send custom without changing the keys inside custom',
+    request: [
+      '/v1/messages',
+      'POST',
+      {
+        from: '12126875309',
+        to: '14152739164',
+        channel: 'whatsapp',
+        message_type: 'custom',
+        custom: {
+          type: 'interactive',
+          interactive: {
+            type: 'flow',
+            action: {
+              name: 'flow',
+              parameters: {
+                flow_message_version: '3',
+                flow_id: '123',
+                flow_cta: 'Book',
+                flow_action: 'navigate',
+                flow_action_payload: {
+                  screen: 'BOOKING',
+                  data: {
+                    firstName: 'Ann',
+                    productSKU: 'A-1',
+                  },
+                },
+              },
+            },
+          },
+        } as Record<string, unknown>,
+      } as WhatsAppCustomRequest,
+    ],
+    response: [
+      200,
+      {
+        message_uuid: '1d4723b0-9134-4440-8cf0-e9f39ccb1c6a',
+      },
+    ],
+    method: 'POST',
+    clientMethod: 'send',
+    parameters: [
+      new WhatsAppCustom({
+        from: '12126875309',
+        to: '14152739164',
+        custom: {
+          type: 'interactive',
+          interactive: {
+            type: 'flow',
+            action: {
+              name: 'flow',
+              parameters: {
+                flow_message_version: '3',
+                flow_id: '123',
+                flow_cta: 'Book',
+                flow_action: 'navigate',
+                flow_action_payload: {
+                  screen: 'BOOKING',
+                  data: {
+                    firstName: 'Ann',
+                    productSKU: 'A-1',
+                  },
+                },
+              },
+            },
+          },
+        } as Record<string, unknown>,
+      } as WhatsAppCustomParams),
+    ],
+    expected: {
+      messageUUID: '1d4723b0-9134-4440-8cf0-e9f39ccb1c6a',
+    } as MessageSuccess,
+  },
+  {
     label: 'send custom with client ref',
     request: [
       '/v1/messages',
