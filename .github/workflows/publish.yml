@@ -28,7 +28,7 @@ jobs:
         run: npm install --ignore-scripts
 
       - name: Building packages
-        run: npm build --workspaces
+        run: npm run build --workspaces
 
       - name: Publish Package
         run: NPM_CONFIG_PROVENANCE=false npm publish --workspaces
