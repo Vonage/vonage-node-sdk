@@ -1,6 +1,6 @@
 import { AudioRate } from '../enums/index.js';
+import { SubscriptionMode } from '../enums/SubscriptionMode.js';
 import { AudioTransport } from './AudioTransport.js';
-import { SubscriptionMode } from './SubscriptionMode.js';
 
 /**
  * Configuration options for establishing a WebSocket connection.
