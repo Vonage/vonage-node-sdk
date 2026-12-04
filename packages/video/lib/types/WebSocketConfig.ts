@@ -1,4 +1,5 @@
 import { AudioRate } from '../enums/index.js';
+import { SubscriptionMode } from '../enums/SubscriptionMode.js';
 import { AudioTransport } from './AudioTransport.js';
 
 /**
@@ -37,4 +38,9 @@ export type WebSocketConfig = {
    * By default, audio is sent as raw binary PCM 16-bit frames.
    */
   audioTransport?: AudioTransport;
+
+   /**
+   * Controls which session streams the WebSocket connection subscribes to.
+   */
+  subscriptionMode?: SubscriptionMode;
 }
