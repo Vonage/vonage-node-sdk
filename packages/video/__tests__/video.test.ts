@@ -17,7 +17,7 @@ import {
   MultiStreamLayoutResponse,
   AudioRate,
 } from '../lib/index.js';
-
+import { SubscriptionMode } from '../lib/enums/SubscriptionMode.js';
 
 import {
   VonageTest,
@@ -1497,6 +1497,40 @@ describe('video', () => {
     expect(resp.id).toBe('CALLID');
     expect(resp.connectionId).toBe('CONNECTIONID');
   });
+
+  test.each(Object.values(SubscriptionMode))(
+    'can connect to a websocket with subscriptionMode %s',
+    async (subscriptionMode) => {
+      const token = client.generateClientToken('session-id');
+
+      nock(BASE_URL, {
+        reqheaders: {
+          Authorization: (value) =>
+            value.startsWith('Bearer ') && value.length > 10,
+        },
+      })
+        .post('/v2/project/abcd-1234/connect', {
+          sessionId: '2_MX40NTMyODc3Mn5-fg',
+          token,
+          websocket: {
+            uri: 'wss://mydomain.com/websocket/',
+            subscriptionMode,
+          },
+        })
+        .reply(200, { id: 'CALLID', connectionId: 'CONNECTIONID' });
+
+      const resp = await client.connectToWebsocket(
+        '2_MX40NTMyODc3Mn5-fg',
+        token,
+        {
+          uri: 'wss://mydomain.com/websocket/',
+          subscriptionMode,
+        }
+      );
+      expect(resp.id).toBe('CALLID');
+      expect(resp.connectionId).toBe('CONNECTIONID');
+    },
+  );
 
   test('can disconnect a websocket', async () => {
     nock(BASE_URL, {
