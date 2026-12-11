@@ -76,7 +76,27 @@ This SDK uses Promises to return data.
 const session = await videoClient.createSession();
 ```
 
-## Testing
+### Audio Connector
+
+Start an Audio Connector WebSocket connection with `connectToWebsocket`. The optional
+`subscriptionMode` setting controls which session streams are sent to the WebSocket:
+`SubscriptionMode.SELECTED`, `SubscriptionMode.ALL`, or `SubscriptionMode.NONE`.
+If omitted, the API retains its existing `streams` behavior.
+
+```js
+import { SubscriptionMode } from '@vonage/video';
+
+const connection = await videoClient.connectToWebsocket(
+  sessionId,
+  token,
+  {
+    uri: 'wss://example.com/audio',
+    subscriptionMode: SubscriptionMode.SELECTED,
+    streams: ['stream-id'],
+  },
+);
+```
+
 
 Run:
 

@@ -6,4 +6,5 @@ export * from './ExperienceComposerResolution.js';
 export * from './LayoutType.js';
 export * from './Resolution.js';
 export * from './StreamMode.js';
+export * from './SubscriptionMode.js';
 export * from './MediaMode.js';
