@@ -15,7 +15,7 @@ $ npm install @vonage/number-insights
 If you are using the main Vonage Node Server SDK, you will just need to configure it using a Vonage API Key and Secret. The number insights client will then be available as `vonage.numberInsights`.
 
 ```js
-const Vonage = require('@vonage/server-sdk');
+const { Vonage } = require('@vonage/server-sdk');
 
 const vonage = new Vonage({
     applicationId: APP_ID,
