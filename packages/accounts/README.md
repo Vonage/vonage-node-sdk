@@ -58,11 +58,11 @@ const balance = await vonage.accounts.getBalance();
 
 ### Standalone
 
-The SDK can be used standalone from the main [Vonage Server SDK for Node.js](https://github.com/vonage/vonage-node-sdk) if you only need to use the Account APIs. All you need to do is `require('@vonage/account')`, and use the returned object to create your own client.
+The SDK can be used standalone from the main [Vonage Server SDK for Node.js](https://github.com/vonage/vonage-node-sdk) if you only need to use the Account APIs. All you need to do is `require('@vonage/accounts')`, and use the returned object to create your own client.
 
 ```js
 const { Auth } = require('@vonage/auth');
-const { Accounts } = require('@vonage/account');
+const { Accounts } = require('@vonage/accounts');
 
 const credentials = new Auth({
   apiKey: API_KEY,
