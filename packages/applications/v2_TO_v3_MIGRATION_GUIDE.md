@@ -15,7 +15,7 @@ $ npm install @vonage/applications
 If you are using the main Vonage Node Server SDK, you will just need to configure it using a Vonage API Key and Secret. Setup is the same for any other key/secret-based application. The applications client will then be available as `vonage.applications`.
 
 ```js
-const Vonage = require('@vonage/server-sdk');
+const { Vonage } = require('@vonage/server-sdk');
 
 const vonage = new Vonage({
     applicationId: APP_ID,
@@ -31,7 +31,7 @@ vonage.applications.listApplications()
 This module is also capable of working as a standalone module. The only difference is that you create an `Applications` object and pass the credentials there.
 
 ```js
-const { Appliations } = require('@vonage/applications');
+const { Applications } = require('@vonage/applications');
 ```
 
 Functionality-wise, the standalone version works just as the wrapped SDK version.

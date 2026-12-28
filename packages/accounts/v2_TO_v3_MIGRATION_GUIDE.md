@@ -15,7 +15,7 @@ $ npm install @vonage/accounts
 If you are using the main Vonage Node Server SDK, you will just need to configure it using a Vonage API Key and Secret. Setup is the same for any other key/secret-based application. The accounts client will then be available as `vonage.accounts`.
 
 ```js
-const Vonage = require('@vonage/server-sdk');
+const { Vonage } = require('@vonage/server-sdk');
 
 const vonage = new Vonage({
     applicationId: APP_ID,

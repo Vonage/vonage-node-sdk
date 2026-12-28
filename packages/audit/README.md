@@ -36,25 +36,24 @@ yarn add @vonage/audit
 
 ### As part of the Vonage Server SDK
 
-If you are using this SDK as part of the Vonage Server SDK, you can access it as the `audit` property off of the client that you instantiate.
+The `Vonage` client does not have an `audit` property. To use the Audit API, install `@vonage/audit` and create an `Audit` client:
 
 ```js
-const { Vonage, Auth } = require('@vonage/server-sdk');
+const { Auth } = require('@vonage/auth');
+const { Audit } = require('@vonage/audit');
 
 const credentials = new Auth({
   apiKey: API_KEY,
   apiSecret: API_SECRET
 });
-const options = {};
-const vonage = new Vonage(credentials, options);
+
+const auditClient = new Audit(credentials);
 
 (async () =>{
-  for await (const event of vonage.audit.getEvents()) {
+  for await (const event of auditClient.getEvents()) {
     console.log(event);
   }
 })();
-
-
 ```
 
 ### Standalone
@@ -63,7 +62,7 @@ The SDK can be used standalone from the main [Vonage Server SDK for Node.js](htt
 
 ```js
 const { Auth } = require('@vonage/auth');
-const { Audit } = require('@vonage/number');
+const { Audit } = require('@vonage/audit');
 
 const credentials = new Auth({
   apiKey: API_KEY,
@@ -81,9 +80,9 @@ Where `credentials` is any option from [`@vonage/auth`](https://github.com/Vonag
 Most methods that interact with the Vonage API uses Promises. You can either resolve these yourself, or use `await` to wait for a response.
 
 ```js
-const resp = await vonage.audit.getEvent(eventId);
+const resp = await auditClient.getEvent(eventId);
 
-vonage.audit.getEvent(eventId)
+auditClient.getEvent(eventId)
   .then(resp => console.log(resp))
   .catch(err => console.error(err));
 ```

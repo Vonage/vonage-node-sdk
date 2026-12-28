@@ -17,7 +17,7 @@ If you are not planning on using any of the additional Vonage APIs, or need to u
 If you are using the main Vonage Node Server SDK, you will just need to configure it using a Vonage Application that has video capabilities enabled. Setup is the same for any other application-based application. The video client will then be available as `vonage.video`.
 
 ```js
-const Vonage = require('@vonage/server-sdk');
+const { Vonage } = require('@vonage/server-sdk');
 
 const vonage = new Vonage({
     applicationId: APP_ID,

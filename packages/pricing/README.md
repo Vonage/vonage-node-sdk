@@ -41,7 +41,8 @@ yarn add @vonage/pricing
 If you are using this SDK as part of the Vonage Server SDK, you can access it as the `pricing` property off of the client that you instantiate.
 
 ```js
-const { Vonage, Auth } = require('@vonage/server-sdk');
+const { Vonage } = require('@vonage/server-sdk');
+const { Auth } = require('@vonage/auth');
 
 const credentials = new Auth({
   apiKey: API_KEY,

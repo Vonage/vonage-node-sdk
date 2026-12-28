@@ -42,8 +42,6 @@ If you are using this SDK as part of the Vonage Server SDK, you can access it as
 The SDK can be used standalone from the main [Vonage Server SDK for Node.js](https://github.com/vonage/vonage-node-sdk) if you only need to use the Auth API. All you need to do is `require('@vonage/auth')`, and use the returned object to create your own client.
 
 ```js
-const { Auth } = require('@vonage/server-sdk');
-// Or if standalone
 const { Auth } = require('@vonage/auth');
 
 const vonageAuth = new Auth({
