@@ -17,7 +17,7 @@ $ npm install @vonage/verify
 If you are using the main Vonage Node Server SDK, you will just need to configure it using a Vonage API Key and Secret. The messages client will then be available as `vonage.verify`.
 
 ```js
-const Vonage = require('@vonage/server-sdk')
+const { Vonage } = require('@vonage/server-sdk')
 
 const vonage = new Vonage({
     apiKey: API_KEY,
