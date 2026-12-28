@@ -24,7 +24,7 @@ configure it using a Vonage API Key and Secret, or an Application ID and Private
 Key. The messages client will then be available as `vonage.messages`.
 
 ```js
-const Vonage = require('@vonage/server-sdk');
+const { Vonage } = require('@vonage/server-sdk');
 
 const vonage = new Vonage({
   applicationId: APP_ID,
