@@ -5,12 +5,10 @@ import { SMSResponse } from './Responses/index.js';
 /**
  * Interface representing an SMS response containing multiple messages, including errors.
  *
- * Extends the structure of an SMS response and includes additional properties for message count
- * and an array of messages, which can include both valid messages and error messages.
- *
- * @extends {SMSResponse}
+ * Omits the raw `messages` field of `SMSResponse` and includes additional properties for
+ * message count and an array of messages, which can include both valid messages and error messages.
  */
-export type SMSMessages = SMSResponse & {
+export type SMSMessages = Omit<SMSResponse, 'messages'> & {
   /**
    * The count of messages included in the response.
    */
